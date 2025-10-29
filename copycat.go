@@ -1,3 +1,5 @@
+//ini komentar saya
+
 package main
 
 import "fmt"
@@ -5,11 +7,11 @@ import "fmt"
 const MAX = 100
 
 type Aktivitas struct {
-	Tanggal                    string
-	HematAir                   float64
-	Berkendara                 float64
-	BuangSampahPadaTempatnya  bool
-	Poin                       float64
+	Tanggal                  string
+	HematAir                 float64
+	Berkendara               float64
+	BuangSampahPadaTempatnya bool
+	Poin                     float64
 }
 
 type User struct {
@@ -72,21 +74,21 @@ func outputArrOfAkt(u User) {
 }
 
 func hitungPoin(air, kendaraan float64, sampah bool) float64 {
-    poin := air * 2
-    
-    if kendaraan < 5 {
-        poin += 15
-    } else if kendaraan <= 12 {
-        poin += 7
-    } else {
-        poin -= 5
-        fmt.Println("Warning: Jarak kendara terlalu jauh (>12km)!")
-    }
-    
-    if sampah {
-        poin += 5
-    }
-    return poin
+	poin := air * 2
+
+	if kendaraan < 5 {
+		poin += 15
+	} else if kendaraan <= 12 {
+		poin += 7
+	} else {
+		poin -= 5
+		fmt.Println("Warning: Jarak kendara terlalu jauh (>12km)!")
+	}
+
+	if sampah {
+		poin += 5
+	}
+	return poin
 }
 
 func sortByHematAir(u *User) {
@@ -100,23 +102,23 @@ func sortByHematAir(u *User) {
 }
 
 func findMostGreenRide(u User) {
-    if u.JumlahAkt == 0 {
-        fmt.Println("Tidak ada aktivitas.")
-        return
-    }
-    
-    // Cari jarak terendah
-    minIdx := 0
-    for i := 1; i < u.JumlahAkt; i++ {
-        if u.ArrAktivitas[i].Berkendara < u.ArrAktivitas[minIdx].Berkendara {
-            minIdx = i //sequential search 
-        }
-    }
-    
-    a := u.ArrAktivitas[minIdx]
-    fmt.Println("\n--- Aktivitas dengan Jarak Paling Hijau (Terpendek) ---")
-    fmt.Printf("Tanggal: %s | Air: %.1fL | Kendaraan: %.1f km | Sampah: %t | Poin: %.1f\n",
-        a.Tanggal, a.HematAir, a.Berkendara, a.BuangSampahPadaTempatnya, a.Poin)
+	if u.JumlahAkt == 0 {
+		fmt.Println("Tidak ada aktivitas.")
+		return
+	}
+
+	// Cari jarak terendah
+	minIdx := 0
+	for i := 1; i < u.JumlahAkt; i++ {
+		if u.ArrAktivitas[i].Berkendara < u.ArrAktivitas[minIdx].Berkendara {
+			minIdx = i //sequential search
+		}
+	}
+
+	a := u.ArrAktivitas[minIdx]
+	fmt.Println("\n--- Aktivitas dengan Jarak Paling Hijau (Terpendek) ---")
+	fmt.Printf("Tanggal: %s | Air: %.1fL | Kendaraan: %.1f km | Sampah: %t | Poin: %.1f\n",
+		a.Tanggal, a.HematAir, a.Berkendara, a.BuangSampahPadaTempatnya, a.Poin)
 }
 
 func findMaxHematAir(u User) {
@@ -133,58 +135,58 @@ func findMaxHematAir(u User) {
 }
 
 func feedbackMotivasi(u User) {
-    if u.JumlahAkt == 0 {
-        fmt.Println("Error: Belum ada aktivitas!")
-        return
-    }
+	if u.JumlahAkt == 0 {
+		fmt.Println("Error: Belum ada aktivitas!")
+		return
+	}
 
-    // Insertion sort berdasarkan Poin
-    for i := 1; i < u.JumlahAkt; i++ {
-        temp := u.ArrAktivitas[i]
-        j := i - 1
-        for j >= 0 && u.ArrAktivitas[j].Poin > temp.Poin {
-            u.ArrAktivitas[j+1] = u.ArrAktivitas[j]
-            j--
-        }
-        u.ArrAktivitas[j+1] = temp
-    }
+	// Insertion sort berdasarkan Poin
+	for i := 1; i < u.JumlahAkt; i++ {
+		temp := u.ArrAktivitas[i]
+		j := i - 1
+		for j >= 0 && u.ArrAktivitas[j].Poin > temp.Poin {
+			u.ArrAktivitas[j+1] = u.ArrAktivitas[j]
+			j--
+		}
+		u.ArrAktivitas[j+1] = temp
+	}
 
-    minAkt := u.ArrAktivitas[0]
-    maxAkt := u.ArrAktivitas[u.JumlahAkt-1]
+	minAkt := u.ArrAktivitas[0]
+	maxAkt := u.ArrAktivitas[u.JumlahAkt-1]
 
-    // Feedback untuk POIN TERTINGGI
-    fmt.Printf("\n📅 Pada tanggal %s (Poin Tertinggi):\n", maxAkt.Tanggal)
-    switch {
-    case maxAkt.Poin < 10:
-        fmt.Println("💔 Kamu masih menyakiti bumi!")
-    case maxAkt.Poin <= 22:
-        fmt.Println("🌱 Kamu sudah baik!")
-    default:
-        fmt.Println("🌟 Kamu PAHLAWAN penghijauan!")
-    }
+	// Feedback untuk POIN TERTINGGI
+	fmt.Printf("\n📅 Pada tanggal %s (Poin Tertinggi):\n", maxAkt.Tanggal)
+	switch {
+	case maxAkt.Poin < 10:
+		fmt.Println("💔 Kamu masih menyakiti bumi!")
+	case maxAkt.Poin <= 22:
+		fmt.Println("🌱 Kamu sudah baik!")
+	default:
+		fmt.Println("🌟 Kamu PAHLAWAN penghijauan!")
+	}
 
-    // Feedback untuk POIN TERENDAH
-    fmt.Printf("\n📅 Pada tanggal %s (Poin Terendah):\n", minAkt.Tanggal)
-    switch {
-    case minAkt.Poin < 10:
-        fmt.Println("💔 Ayo tingkatkan lagi!")
-    case minAkt.Poin <= 22:
-        fmt.Println("🌱 Lumayan, bisa lebih baik!")
-    default:
-        fmt.Println("🌟 Pertahankan!")
-    }
+	// Feedback untuk POIN TERENDAH
+	fmt.Printf("\n📅 Pada tanggal %s (Poin Terendah):\n", minAkt.Tanggal)
+	switch {
+	case minAkt.Poin < 10:
+		fmt.Println("💔 Ayo tingkatkan lagi!")
+	case minAkt.Poin <= 22:
+		fmt.Println("🌱 Lumayan, bisa lebih baik!")
+	default:
+		fmt.Println("🌟 Pertahankan!")
+	}
 }
 
 func main() {
-    user := createUser()
-    inputArrOfAkt(&user)  // Input data
+	user := createUser()
+	inputArrOfAkt(&user) // Input data
 
-    // Langsung sorting & output sekali saja
-    fmt.Println("\n--- Data Aktivitas (Sorted by Hemat Air) ---")
-    sortByHematAir(&user)
-    outputArrOfAkt(user)  // Output setelah sorting
+	// Langsung sorting & output sekali saja
+	fmt.Println("\n--- Data Aktivitas (Sorted by Hemat Air) ---")
+	sortByHematAir(&user)
+	outputArrOfAkt(user) // Output setelah sorting
 
-    findMostGreenRide(user)
-    findMaxHematAir(user)
-    feedbackMotivasi(user)  // Feedback berdasarkan poin max & min
+	findMostGreenRide(user)
+	findMaxHematAir(user)
+	feedbackMotivasi(user) // Feedback berdasarkan poin max & min
 }
